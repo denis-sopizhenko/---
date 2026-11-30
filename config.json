@@ -1,0 +1,27 @@
+{
+  "input": "images",
+  "output": "output",
+  "noise_scenarios": [
+    {"name": "clean", "type": "none"},
+    {"name": "salt_pepper_5", "type": "salt_pepper", "amount": 0.05, "seed": 42},
+    {"name": "gauss_sigma15", "type": "gaussian", "sigma": 15, "seed": 42}
+  ],
+  "pipelines": {
+    "1": {
+      "name": "Фільтрація -> гістограмна корекція -> сегментація",
+      "stages": [
+        {"method": "median_filter", "params": {"size": 3}},
+        {"method": "hist_equalize", "params": {}},
+        {"method": "otsu_segment", "params": {}}
+      ]
+    },
+    "2": {
+      "name": "Колірна корекція -> контурний аналіз -> морфологія",
+      "stages": [
+        {"method": "gray_world", "params": {}},
+        {"method": "sobel_edges", "params": {"scale": 0.25}},
+        {"method": "closing", "params": {"size": 3}}
+      ]
+    }
+  }
+}
